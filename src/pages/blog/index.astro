@@ -1,25 +1,16 @@
 ---
 import Site from '../../layouts/Site.astro';
-import { publishedPosts, dateString } from '../../lib/posts';
-import { url } from '../../lib/url';
-const posts = await publishedPosts();
-const notes = posts.filter(post => post.data.category !== '示例');
-const samples = posts.filter(post => post.data.category === '示例');
-const [lead,...rest] = notes;
-const link = post => url('posts/' + post.id + '/');
+import SectionHead from '../../components/SectionHead.astro';
+import {publishedPosts,dateString} from '../../lib/posts';
+import {journalMeta} from '../../lib/journal';
+import {url} from '../../lib/url';
+const posts=await publishedPosts();
 ---
-<Site title="Blog" section="blog" heading>
-  <main id="main" class="journal-index">
-    {lead && <article class="journal-lead">
-      {lead.data.image && <a href={link(lead)} tabindex="-1" aria-hidden="true" class="lead-image"><img src={url(lead.data.image)} alt=""/></a>}
-      <div><time datetime={dateString(lead.data.published)}>{dateString(lead.data.published)}</time>
-        <h2><a href={link(lead)}>{lead.data.title}</a></h2><p>{lead.data.description}</p>
-      </div>
-    </article>}
-    {[['项目手记',rest],['模板示例',samples]].map(([label,items]) => items.length > 0 && <section class="journal-group">
-      <h2>{label}</h2><ul>{items.map(post => <li><a href={link(post)}>{post.data.title}</a>
-        <time datetime={dateString(post.data.published)}>{dateString(post.data.published)}</time></li>)}</ul>
-    </section>)}
-    <a class="feed-link" href={url('rss.xml')}>RSS 订阅</a>
-  </main>
-</Site>
+<Site title="Blog" section="blog"><main id="main">
+<SectionHead title="Blog" subtitle="关于前端、AI 产品和交互实验的项目手记。" english="Notes on frontend engineering, AI products and interaction experiments."/>
+<div class="wrap post-list">{posts.map(post=>{
+ const meta=journalMeta(post);
+ return <a class="post-row" href={url('posts/'+post.id+'/')}>
+ {meta.cover && <img src={url(meta.cover)} alt="" loading="lazy"/>}<div><p class="byline"><time>{dateString(post.data.published)}</time> · {meta.minutes} MIN{post.data.category==='示例' && ' · FUWARI'}</p>
+ <h2 data-en={meta.title}>{post.data.title}</h2><p data-en={meta.summary}>{post.data.description}</p></div></a>
+})}<a class="rss" href={url('rss.xml')}>RSS ↗</a></div></main></Site>

@@ -27,7 +27,7 @@ for (const file of pages) {
     references++;
   }
 }
-for (const item of ['index.html','info/index.html','blog/index.html','rss.xml','sitemap-index.xml','projects/notebook/index.html','projects/social/index.html','projects/spotify/index.html']) assert.ok(existsSync(path.join(root,item)),item);
+for (const item of ['index.html','info/index.html','about/index.html','portfolio/index.html','projects/glass/index.html','blog/index.html','rss.xml','sitemap-index.xml','projects/notebook/index.html','projects/social/index.html','projects/spotify/index.html']) assert.ok(existsSync(path.join(root,item)),item);
 const feed = readFileSync(path.join(root,'rss.xml'),'utf8');
 for (const file of files(path.resolve('src/content/posts')).filter(file=>file.endsWith('.md'))) {
   const id = path.relative('src/content/posts',file).replaceAll(path.sep,'/').replace(/\.md$/,'');

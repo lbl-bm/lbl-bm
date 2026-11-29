@@ -1,0 +1,11 @@
+---
+import Site from '../../layouts/Site.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import { gallery } from '../../lib/work';
+import { url } from '../../lib/url';
+let count=0;
+---
+<Site title="Portfolio" section="portfolio"><main id="main">
+<SectionHead title="Portfolio" subtitle="工作台、移动界面与光学实验中的真实画面。" english="Selected frames from workbenches, mobile interfaces and optical experiments."/>
+<div class="gallery-spread">{gallery.map(group=><section class="gallery-group"><h2>{group.title}</h2><div class="gallery-grid">{group.pictures.map(([key,img,label,english])=><a href={url('projects/'+key+'/')}><span class="serial">{String(++count).padStart(2,'0')}</span><img src={url(img)} alt="" loading="lazy"/><span class="plate-label" data-en={english}>{label}</span></a>)}</div></section>)}</div>
+</main></Site>

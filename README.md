@@ -1,6 +1,6 @@
 # 李伯龙
 
-[作品集](https://lbl-bm.github.io/lbl-bm/) · [Blog](https://lbl-bm.github.io/lbl-bm/blog/) · [Info](https://lbl-bm.github.io/lbl-bm/info/)
+[Home](https://lbl-bm.github.io/lbl-bm/) · [Resume](https://lbl-bm.github.io/lbl-bm/about/) · [Portfolio](https://lbl-bm.github.io/lbl-bm/portfolio/) · [Blog](https://lbl-bm.github.io/lbl-bm/blog/)
 
 前端、个人产品与 AI 应用。站内包含 Personal NotebookLM、social-weapp、Spotifyse 的实际界面，以及可以拖动的 Liquid Glass 实验。
 

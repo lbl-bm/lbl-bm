@@ -1,0 +1,6 @@
+---
+const {title,subtitle,english} = Astro.props;
+---
+<header class="section-head"><h1><span class="wrap">{title}</span></h1>
+  {subtitle && <p class="wrap"><span data-en={english}>{subtitle}</span></p>}
+</header>

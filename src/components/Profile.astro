@@ -1,0 +1,14 @@
+---
+import {work} from '../lib/work';
+import {url} from '../lib/url';
+---
+<main id="main"><header class="section-head resume-head"><h1><span class="wrap">Byron Li:</span></h1></header>
+<div class="wrap resume-grid">
+ <aside><div class="profile-sheet"><img src={url('journal/byron-profile.jpg')} alt="原博客使用的江畔夜景头像"/>
+ <div><h2>Profile</h2><p>李伯龙 · Byron Li</p><p>Frontend &amp; AI</p><a href="https://github.com/lbl-bm">@lbl-bm</a><p><a href="mailto:lblbaimu666@gmail.com">lblbaimu666@gmail.com</a></p></div><a class="profile-mail" href={url('journal/byron-li.pdf')} download="Byron-Li.pdf" data-en="DOWNLOAD RÉSUMÉ ↓">下载简历 PDF ↓</a></div></aside>
+ <div class="cv"><section><p data-en="I’m Byron Li. I build frontend interfaces and independent software products.">我是李伯龙，做前端，也做自己的产品。</p>
+ <p data-en="Personal NotebookLM is where I explore how an answer connects back to its sources. I also work on mobile interfaces, web audio and small optical experiments.">最近在做 Personal NotebookLM，关注一个回答如何连回它的来源。我也在移动界面、网页播放器和光学交互里做实验。</p></section>
+ <section><h2>Selected projects</h2>{work.map(p=><div class="cv-entry"><div><a href={url('projects/'+p.id+'/')}>{p.name} ↗</a><small data-en={p.englishField}>{p.field}</small></div><p data-en={p.english}>{p.summary}</p></div>)}</section>
+ <section><h2>Technical directions</h2><p>Frontend · AI Agents · React · Taro · Interaction Design</p></section>
+ <section><h2>Writing</h2><a href={url('blog/')} data-en="Read the project journal →">阅读项目手记 →</a></section></div>
+</div></main>
