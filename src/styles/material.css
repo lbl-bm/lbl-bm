@@ -1,0 +1,124 @@
+@property --glass-alpha { syntax: "<number>"; inherits: false; initial-value: .22; }
+@property --glass-dye { syntax: "<color>"; inherits: true; initial-value: #fff; }
+
+.desk-lab .glass-widget {
+  --glass-dye: #fff;
+  --glass-ink: #242622;
+  --glass-solid: #f1efe8;
+  --glass-rim-strong: rgb(255 255 255 / .95);
+  --glass-rim-soft: rgb(255 255 255 / .55);
+  --glass-rim-line: rgb(255 255 255 / .30);
+  --glass-outline: rgb(27 26 21 / .17);
+  --glass-shade: rgb(42 40 31 / .21);
+  --glass-shadow: rgb(38 35 23 / .13);
+  --glass-glint: rgb(255 255 255 / .30);
+  --glass-control: rgb(255 255 255 / .32);
+  --glass-hover: rgb(255 255 255 / .48);
+  --glass-selected: rgb(255 255 255 / .76);
+  --glass-control-line: rgb(44 44 39 / .18);
+  --glass-selected-line: rgb(255 255 255 / .95);
+  --glass-backdrop: blur(1px) saturate(1.8) brightness(1.06);
+  background: var(--glass-solid);
+  color: var(--glass-ink);
+  isolation: isolate;
+  box-shadow:
+    inset 1.5px 1.5px 1px -1px var(--glass-rim-strong),
+    inset -1.5px -1.5px 1px -1px var(--glass-rim-soft),
+    inset 0 0 0 .5px var(--glass-rim-line),
+    inset 0 5px 8px -5px var(--glass-rim-strong),
+    inset 0 -6px 9px -6px var(--glass-shade),
+    0 0 0 .5px var(--glass-outline),
+    0 6px 24px var(--glass-shadow);
+  transition: --glass-alpha .22s ease-out, --glass-dye .25s ease-out, color .2s ease-out;
+}
+
+.desk-lab .glass-widget[data-material="shadow"],
+.desk-lab .glass-widget[data-material="dark"],
+:root[data-theme="dark"] .desk-lab .glass-widget {
+  --glass-dye: #141418;
+  --glass-ink: #f5f5fb;
+  --glass-solid: #2c2e28;
+  --glass-rim-strong: rgb(239 246 255 / .40);
+  --glass-rim-soft: rgb(237 244 255 / .21);
+  --glass-rim-line: rgb(237 244 255 / .15);
+  --glass-outline: rgb(0 0 0 / .60);
+  --glass-shade: rgb(0 0 0 / .46);
+  --glass-shadow: rgb(0 0 0 / .40);
+  --glass-glint: rgb(234 240 255 / .13);
+  --glass-control: rgb(10 11 14 / .37);
+  --glass-hover: rgb(221 228 255 / .14);
+  --glass-selected: rgb(215 225 255 / .23);
+  --glass-control-line: rgb(235 240 255 / .22);
+  --glass-selected-line: rgb(235 240 255 / .53);
+}
+
+:root[data-theme="dark"] .desk-lab .glass-playground { background: #262822; }
+.desk-lab .glass-optics { display: none; }
+.desk-lab .glass-playground[data-lens="ready"] .glass-optics { display: inline; }
+@supports (background: rgb(from white r g b / .5)) {
+  .desk-lab .glass-playground[data-lens="ready"] .glass-widget {
+    background: rgb(from var(--glass-dye) r g b / var(--glass-alpha));
+  }
+  @supports (backdrop-filter: blur(1px)) {
+    .desk-lab .glass-playground[data-lens="fallback"] .glass-widget {
+      background: rgb(from var(--glass-dye) r g b / max(.18, var(--glass-alpha)));
+      backdrop-filter: var(--glass-backdrop);
+    }
+  }
+  @media (hover: hover) {
+    .desk-lab .glass-playground:not(.is-dragging)[data-lens="ready"] .glass-widget:hover {
+      background: rgb(from var(--glass-dye) r g b / min(1, calc(1.14 * var(--glass-alpha))));
+    }
+  }
+}
+
+.desk-lab .glass-widget::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(ellipse at 9% 0%, var(--glass-glint) 0%, transparent 55%);
+}
+.desk-lab .glass-widget button {
+  color: inherit;
+  background: var(--glass-control);
+  border-color: var(--glass-control-line);
+  box-shadow: inset 0 1px rgb(255 255 255 / .12);
+}
+.desk-lab .glass-widget button:hover {
+  background: var(--glass-hover);
+  border-color: var(--glass-selected-line);
+}
+.desk-lab .glass-widget button[aria-pressed="true"] {
+  background: var(--glass-selected);
+  border-color: var(--glass-selected-line);
+}
+.desk-lab .glass-widget .grip-dots i { background: currentColor; }
+.desk-lab .glass-control-divider { background: currentColor; opacity: .24; }
+.desk-lab .glass-toolbar label { white-space: nowrap; }
+
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .desk-lab .glass-playground[data-lens]:not([data-opt-in]) .glass-optics { display: none; }
+  .desk-lab .glass-playground[data-lens]:not([data-opt-in]) .glass-widget {
+    background: var(--glass-solid);
+    backdrop-filter: none;
+    transition: none;
+  }
+  .desk-lab .glass-playground:not([data-opt-in]) .glass-widget::before { display: none; }
+}
+@media (forced-colors: active) {
+  .desk-lab .glass-playground[data-lens] .glass-widget {
+    background: Canvas;
+    color: CanvasText;
+    outline: 1px solid CanvasText;
+  }
+  .desk-lab .glass-widget button { border-color: ButtonText; }
+  .desk-lab .glass-widget button[aria-pressed="true"] {
+    forced-color-adjust: none;
+    color: HighlightText;
+    background: Highlight;
+    border-color: Highlight;
+  }
+}

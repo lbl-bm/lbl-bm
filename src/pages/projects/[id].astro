@@ -1,0 +1,9 @@
+---
+import Site from '../../layouts/Site.astro';
+import { CaseView, projects } from '../../components/Portfolio.jsx';
+export const getStaticPaths = () => projects.map(project => ({
+  params: { id: project.id }, props: { project }
+}));
+const { project } = Astro.props;
+---
+<Site title={project.name} description={project.copy} section="work"><CaseView id={project.id} client:load/></Site>

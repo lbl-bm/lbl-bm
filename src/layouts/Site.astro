@@ -1,0 +1,34 @@
+---
+import '../styles/styles.css';
+import '../styles/material.css';
+import '../styles/journal.css';
+import { url } from '../lib/url';
+const { title, description = '李伯龙的作品、前端交互实验和项目手记。', section, heading = false, notFound = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const links = [['Selected Work','work',''],['Blog','blog','blog/'],['Info','info','info/']];
+---
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · 李伯龙</title><meta name="description" content={description}/>
+    {notFound ? <meta name="robots" content="noindex"/> : <link rel="canonical" href={canonical}/>}
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml"/>
+    <link rel="alternate" type="application/rss+xml" title="李伯龙 · Blog" href={url('rss.xml')}/>
+    <script is:inline>
+      const scheme = matchMedia('(prefers-color-scheme: dark)');
+      const updateTheme = () => { document.documentElement.dataset.theme = scheme.matches ? 'dark' : 'light'; };
+      updateTheme(); scheme.addEventListener('change', updateTheme);
+    </script>
+  </head>
+  <body><div class="page">
+    <a class="skip" href="#main">跳到内容</a>
+    <header class="mast"><nav aria-label="主导航">{links.map(([label,key,path]) => {
+      const active = key === section;
+      const anchor = <a href={url(path)} aria-current={active ? heading ? 'page' : 'location' : undefined}>{label}</a>;
+      return active && heading ? <h1>{anchor}</h1> : anchor;
+    })}</nav></header>
+    <slot/>
+    <footer class="end" id="contact"><a href="mailto:lblbaimu666@gmail.com">lblbaimu666@gmail.com</a><span aria-label="版权所有">©</span></footer>
+  </div></body>
+</html>

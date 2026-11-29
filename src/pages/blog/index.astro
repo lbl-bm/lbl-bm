@@ -1,0 +1,25 @@
+---
+import Site from '../../layouts/Site.astro';
+import { publishedPosts, dateString } from '../../lib/posts';
+import { url } from '../../lib/url';
+const posts = await publishedPosts();
+const notes = posts.filter(post => post.data.category !== '示例');
+const samples = posts.filter(post => post.data.category === '示例');
+const [lead,...rest] = notes;
+const link = post => url('posts/' + post.id + '/');
+---
+<Site title="Blog" section="blog" heading>
+  <main id="main" class="journal-index">
+    {lead && <article class="journal-lead">
+      {lead.data.image && <a href={link(lead)} tabindex="-1" aria-hidden="true" class="lead-image"><img src={url(lead.data.image)} alt=""/></a>}
+      <div><time datetime={dateString(lead.data.published)}>{dateString(lead.data.published)}</time>
+        <h2><a href={link(lead)}>{lead.data.title}</a></h2><p>{lead.data.description}</p>
+      </div>
+    </article>}
+    {[['项目手记',rest],['模板示例',samples]].map(([label,items]) => items.length > 0 && <section class="journal-group">
+      <h2>{label}</h2><ul>{items.map(post => <li><a href={link(post)}>{post.data.title}</a>
+        <time datetime={dateString(post.data.published)}>{dateString(post.data.published)}</time></li>)}</ul>
+    </section>)}
+    <a class="feed-link" href={url('rss.xml')}>RSS 订阅</a>
+  </main>
+</Site>
