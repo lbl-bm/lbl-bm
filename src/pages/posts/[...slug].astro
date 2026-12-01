@@ -13,7 +13,7 @@ const meta=journalMeta(post);
 ---
 <Site title={post.data.title} description={post.data.description} section="blog"><main class="wrap article-page" id="main">
 <article><a class="backlink" href={url('blog/')} data-en="← BACK TO BLOG">← 返回 BLOG</a>
-<p class="byline"><time>{dateString(post.data.published)}</time> · {meta.minutes} MIN · {post.data.category==='示例'?'FUWARI':'BYRON LI'}</p>
+<p class="byline"><time>{dateString(post.data.published)}</time> · {meta.minutes} MIN · {post.data.category==='示例'?'FUWARI':'BYRON'}</p>
 <h1 data-en={meta.title}>{post.data.title}</h1>
 {meta.cover && <img class="article-cover" src={url(meta.cover)} alt=""/>}
 <div class="prose" lang="zh-CN"><Content/>

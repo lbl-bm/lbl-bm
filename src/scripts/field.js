@@ -3,17 +3,6 @@ const ctx = canvas.getContext('2d');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let width, height, frame = 0, visible = true, drift = 0, last = 0;
 const pointer = { x:.5 };
-const photo = new Image();
-const sample = document.createElement('canvas');
-sample.width = sample.height = 160;
-let pixels;
-photo.onload = () => {
-  const brush = sample.getContext('2d');
-  brush.drawImage(photo,0,0,160,160);
-  pixels = brush.getImageData(0,0,160,160).data;
-  redraw();
-};
-photo.src = canvas.dataset.portrait;
 function render(time=0) {
   frame = 0;
   if (!width || !ctx) return;
@@ -33,13 +22,7 @@ function render(time=0) {
         const edge = .5 + Math.pow(Math.abs(2*u-1),1.2)*.5;
         const grain = Math.sin(x*12.9898+y*78.233)*43758.5453;
         const g = grain-Math.floor(grain);
-        const sx = Math.min(159, Math.max(0, Math.floor((u*.91+.045)*159)));
-        const sy = Math.min(159, Math.floor(v*159));
-        const k = (sy*160+sx)*4;
-        const shade = pixels ? 1-(pixels[k]*.299+pixels[k+1]*.587+pixels[k+2]*.114)/255 : 0;
-        const bank = Math.max(0,Math.cos(u*5.4-v*3.6+drift*.3));
-        const print = Math.max(0,shade-.38)*(u>.57 ? .94 : .48)*(.25+.75*bank);
-        const weight = Math.min(1, print + Math.max(0,arch*.62+folds*.3+Math.cos(v*11-drift)*.21+(pointer.x-.5)*.12)*edge);
+        const weight = Math.min(1, Math.max(0,arch*.62+folds*.3+Math.cos(v*11-drift)*.21+(pointer.x-.5)*.12)*edge);
         if (weight < .045 || g > weight+.12) continue;
         ctx.globalAlpha = Math.min(.53,weight*.48+.06);
         const side = step*Math.min(.96,.22+weight*.75+g*.12);

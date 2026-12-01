@@ -35,7 +35,7 @@ button {color:inherit}
 .selection {padding-block:64px 96px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
 .selection h2,.more-work h2 {font-size:16px;font-weight:400;line-height:1.45;margin-bottom:20px}
 .work-preview {width:100%;aspect-ratio:3/2;position:relative;background:color-mix(in srgb,var(--ink) 5%,var(--paper));overflow:hidden}
-.work-preview img {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}
+.work-preview img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
 .work-preview img.current {opacity:1}
 .work-row {display:block;padding:8px 0 14px;border-top:1px solid transparent;scroll-margin-top:8px}
 .work-row.selected {border-color:var(--rule)}
@@ -54,7 +54,7 @@ button {color:inherit}
 .colophon {border-top:1px solid var(--rule);padding:64px 0 40px}
 .colophon>.wrap {display:flex;align-items:flex-start;justify-content:space-between;gap:24px}
 .imprint {background:var(--accent);color:var(--paper);font-size:13px;font-weight:700;letter-spacing:.06em;padding:6px 12px;white-space:nowrap}
-.contact-block {max-width:100%}.email {font:400 clamp(26px,3.5vw,52px)/1.12 var(--display);letter-spacing:-.025em;overflow-wrap:anywhere}
+.contact-block {max-width:100%}.contact-link {font:400 clamp(26px,3.5vw,52px)/1.12 var(--display);letter-spacing:-.025em;overflow-wrap:anywhere}
 .credits {margin-top:40px;border-bottom:1px solid var(--rule);padding-bottom:10px;justify-content:space-between;gap:16px}
 .credits p {gap:12px;font-size:12px}
 .section-head {padding:48px 0 32px}
@@ -104,7 +104,7 @@ button {color:inherit}
 .resume-grid {display:grid;grid-template-columns:1fr 2fr;padding-bottom:96px}
 .resume-grid aside {border-right:1px solid var(--rule);padding:48px 24px}
 .profile-sheet {max-width:240px;margin:auto;position:sticky;top:calc(var(--header) + 24px)}
-.profile-sheet img {width:100%;aspect-ratio:2/3;object-fit:cover;object-position:70% center;display:block}
+.profile-sheet img {width:100%;height:auto;aspect-ratio:3/2;display:block}
 .profile-sheet>div,.profile-mail {margin-top:10px;padding:14px;background:var(--ink);color:var(--paper);font-size:13px}
 .profile-sheet h2,.cv h2 {font:400 36px/1.2 var(--display);margin-bottom:12px}
 .profile-mail {display:block;text-align:center}.cv section {border-bottom:1px solid var(--rule);padding:48px 0 48px 48px}
@@ -124,7 +124,7 @@ button {color:inherit}
   .selection {display:block;padding:40px 0 64px}.preview-col {display:none}
   .work-row {padding:14px 0 22px}.row-head {grid-template-columns:1fr 1.2fr auto;gap:8px;font-size:13px}.row-head small {font-size:10px}
   .row-body,.work-row.selected .row-body {display:grid;grid-template-columns:35% 1fr;gap:14px;margin:10px 0 0;font-size:13px}
-  .row-body img {display:block;width:100%;height:auto;max-height:120px;object-fit:contain;object-position:top left}
+  .row-body img {display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
   .more-work,.gallery-spread,.post-list,.article-page,.case-page {padding-bottom:64px}.edition-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .edition-grid a {padding:14px;min-height:130px}
   .colophon {padding:44px 0}.colophon>.wrap {flex-direction:column;align-items:center;text-align:center}.credits {flex-wrap:wrap;justify-content:center;margin-top:20px}

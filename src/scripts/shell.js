@@ -42,6 +42,6 @@ if ('showPopover' in nav) {
   configure(); narrow.addEventListener('change',configure);
 }
 const clocks = document.querySelectorAll('[data-clock]');
-const fmt = new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Shanghai',hour:'2-digit',minute:'2-digit',hour12:false});
+const fmt = new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false});
 function tick() { clocks.forEach(clock => clock.textContent=fmt.format(Date.now())); }
 tick(); setInterval(tick,30000);

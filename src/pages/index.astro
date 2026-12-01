@@ -2,6 +2,7 @@
 import Site from '../layouts/Site.astro';
 import { work } from '../lib/work';
 import { url } from '../lib/url';
+const coverSet = (id) => [384,1200].map(width=>url('covers/'+id+'-'+width+'.webp')+' '+width+'w').join(', ');
 const editions = [
   ['NotebookLM','完整产品演示','Full demo',url('assets/notebook/product-demo.mp4'),'films/notebook-brand.svg'],
   ['Spotifyse','访问音乐站','Live music site','https://spotifyse.vercel.app','films/spotify-player-fixture.jpg'],
@@ -9,19 +10,19 @@ const editions = [
   ['Liquid Glass','实验手记','Field notes',url('posts/glass-at-the-edge/'),'journal/optical-dark.png']
 ];
 ---
-<Site title="Byron Li" section="home">
+<Site title="Byron" section="home">
 <main id="main">
-<section class="identity"><canvas class="ink-field" data-portrait={url('journal/byron-profile.jpg')} aria-hidden="true"></canvas><div class="wrap hero-copy">
+<section class="identity"><canvas class="ink-field" aria-hidden="true"></canvas><div class="wrap hero-copy">
  <div class="hero-top"><p>Frontend · AI product development</p><span>INTERFACES · AGENTS · INDEPENDENT PROJECTS</span></div>
- <div class="hero-base"><h1 aria-label="Byron · lbl-bm"><span>BYRON</span><strong>LBL-BM.</strong></h1>
- <div class="hero-foot"><ul><li>李伯龙</li><li>Frontend Developer</li><li>Independent Builder</li></ul><a href="#work">↓ Scroll</a></div></div>
+ <div class="hero-base"><h1 aria-label="Byron Works"><span>BYRON</span><strong>WORKS.</strong></h1>
+ <div class="hero-foot"><ul><li>Frontend Developer</li><li>Independent Builder</li></ul><a href="#work">↓ Scroll</a></div></div>
 </div></section>
 <section id="work" class="wrap selection" aria-label="精选项目">
  <div class="preview-col"><h2>Selected [ <b>work</b> ]<br/>Interfaces &amp; experiments.</h2>
- <div class="work-preview">{work.map((p,i)=><img class:list={[{'current':i===0}]} src={url(p.cover)} alt="" loading="lazy" data-preview={p.id}/>)}</div></div>
+ <div class="work-preview">{work.map((p,i)=><img class:list={[{'current':i===0}]} src={url(p.cover)} srcset={coverSet(p.id)} sizes="(max-width: 799px) 1px, (max-width: 1248px) calc((100vw - 80px) / 2), 584px" width="1200" height="800" alt="" loading="lazy" data-preview={p.id}/>)}</div></div>
  <div class="work-rows">{work.map(p=><a class="work-row" id={p.id} href={url('projects/'+p.id+'/')} data-work={p.id}>
    <div class="row-head"><strong>{p.name}</strong><span>{p.tag}</span><small data-en={p.englishField}>{p.field}</small></div>
-   <div class="row-body"><img src={url(p.cover)} alt="" loading="lazy"/><p data-en={p.english}>{p.summary}</p></div>
+   <div class="row-body"><img src={url('covers/'+p.id+'-384.webp')} srcset={coverSet(p.id)} sizes="(max-width: 799px) 32vw, 1px" width="384" height="256" alt="" loading="lazy"/><p data-en={p.english}>{p.summary}</p></div>
  </a>)}</div>
 </section>
 <section class="wrap more-work"><h2>[ <b>More work</b> ]</h2><div class="edition-grid">{editions.map(([title,desc,english,link,img])=><a href={link}><img src={url(img)} alt="" loading="lazy"/><strong>{title}</strong><span data-en={english}>{desc}</span></a>)}</div></section>

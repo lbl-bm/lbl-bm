@@ -6,14 +6,14 @@ import '../styles/material.css';
 import '../styles/journal.css';
 import '../styles/editorial.css';
 import { url } from '../lib/url';
-const { title, description = '李伯龙的个人主页、作品与项目手记。', section = '', notFound = false, canonicalPath } = Astro.props;
+const { title, description = 'Byron 的作品、交互实验与项目手记。', section = '', notFound = false, canonicalPath } = Astro.props;
 const canonical = new URL(canonicalPath ? url(canonicalPath) : Astro.url.pathname, Astro.site);
 const links = [['HOME','home',''],['RESUME','about','about/'],['PORTFOLIO','portfolio','portfolio/'],['BLOG','blog','blog/']];
 ---
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>{title} · 李伯龙</title><meta name="description" content={description}/>
+<title>{title === 'Byron' ? title : title + ' · Byron'}</title><meta name="description" content={description}/>
 {notFound ? <meta name="robots" content="noindex"/> : <link rel="canonical" href={canonical}/>}
 <link rel="icon" href={url('favicon.svg')}/><link rel="alternate" type="application/rss+xml" title="Byron · Blog" href={url('rss.xml')}/>
 <script is:inline>
@@ -27,15 +27,15 @@ const links = [['HOME','home',''],['RESUME','about','about/'],['PORTFOLIO','port
 <header class="station"><div class="wrap station-inner">
   <div class="switches"><span class="pairs" aria-label="外观">[ <button type="button" data-theme-choice="light">Light</button> | <button type="button" data-theme-choice="dark">Dark</button> ]</span>
   <span class="pairs" aria-label="界面语言">[ <button type="button" data-language="en" aria-label="English interface">EN</button> | <button type="button" data-language="zh-CN" aria-label="中文界面">中</button> ]</span></div>
-  <span class="clock">UTC+8 <i>•</i> <time data-clock>--:--</time></span>
+  <span class="clock">Local <i>•</i> <time data-clock>--:--</time></span>
   <nav aria-label="主导航"><button class="menu-trigger" type="button" aria-label="菜单 / Menu" aria-controls="site-links" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.6"/></svg></button>
-  <ul id="site-links">{links.map(([label,key,path])=><li><a href={url(path)} aria-current={key===section ? 'page' : undefined}>[ {label} ]</a></li>)}<li class="menu-clock">UTC+8 · <time data-clock>--:--</time></li></ul>
+  <ul id="site-links">{links.map(([label,key,path])=><li><a href={url(path)} aria-current={key===section ? 'page' : undefined}>[ {label} ]</a></li>)}<li class="menu-clock">Local · <time data-clock>--:--</time></li></ul>
   </nav></div>
 </header>
 <slot/>
-<footer class="colophon"><div class="wrap"><a class="imprint" href={url('')}>BYRON <b>李伯龙</b> LBL-BM</a><div class="contact-block">
-  <a class="email" href="mailto:lblbaimu666@gmail.com">lblbaimu666@gmail.com</a>
-  <div class="credits"><small>© {new Date().getUTCFullYear()} Byron Li</small><p><a href="https://github.com/lbl-bm">GitHub</a><a href="https://steamcommunity.com/profiles/76561199083380305/">Steam</a><a href={url('rss.xml')}>RSS</a></p></div>
+<footer class="colophon"><div class="wrap"><a class="imprint" href={url('')}>BYRON</a><div class="contact-block">
+  <a class="contact-link" href="https://github.com/lbl-bm">GitHub ↗</a>
+  <div class="credits"><small>© {new Date().getUTCFullYear()} Byron</small><p><a href={url('about/')}>Resume</a><a href={url('rss.xml')}>RSS</a></p></div>
 </div></div></footer>
 <script src="../scripts/shell.js"></script>
 </body></html>
