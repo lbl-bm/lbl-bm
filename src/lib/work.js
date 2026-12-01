@@ -10,7 +10,7 @@ export const work = [
     note: '实录使用 Spotifyse 的曲目卡片和播放器，以及两首本地合成的样例音频。正式站提供自己的曲库与邮箱登录入口。', enNote: 'The player recording uses two locally synthesized sample tracks. Open the public player for its live catalog and email sign-in.' },
   { id: 'glass', name: 'Liquid Glass', tag: 'shadcn · AI interfaces', field: '开源组件库', englishField: 'UI library',
     cover: 'covers/glass-1200.webp', summary: '切换回答版本，核对引用，在同一处跟进工具调用。', english: 'Switch between responses, inspect citations and follow tool calls.',
-    note: '在组件库里可以试用回答版本、引用和操作审批。每个组件都有 shadcn 安装命令。页面下方保留了最初的玻璃折射实验。', enNote: 'Try response versions, citations and approval gates in the library. Each component includes a shadcn install command. The original refraction experiment is below.' }
+    note: '按住版本箭头，再松开。回答卡片的折射和箭头的回弹使用 Glisse。回答版本、引用和操作审批均可通过 shadcn 安装。下方是项目早期的光学实验。', enNote: 'Press and release a version arrow. Glisse powers the lens and the button spring. Install response versions, citations and approval gates with shadcn. The original optics experiment is below.' }
 ];
 export const gallery = [
   { title: 'Highlights', pictures: [
