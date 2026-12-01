@@ -1,6 +1,6 @@
 const editions = {
   'glass-at-the-edge': ['Glass at the Edge','Drag a toolbar across type and a blue circle to see refraction at its rim.','journal/optical-default.png'],
-  'notebook-citations': ['Return to the Source','A citation opens the exact sentence without losing the answer.','films/notebook-workbench.png'],
+  'notebook-citations': ['Return to the Source','A citation opens the exact sentence without losing the answer.','films/notebook-answer.webp'],
   'markdown': ['Markdown Examples','An archived Fuwari sample of typography and Markdown.','journal/fuwari-banner.jpg'],
   'markdown-extended': ['Extended Markdown','An archived Fuwari sample of callouts and repository links.','journal/markdown-extended.png']
 };

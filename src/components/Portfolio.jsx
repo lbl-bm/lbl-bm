@@ -21,37 +21,50 @@ export function Film({ panel }) {
       sync();
     }, { threshold: [0, .2] });
     observer.observe(element);
+    element.addEventListener("loadeddata", sync);
     reduced.addEventListener("change", sync);
     document.addEventListener("visibilitychange", sync);
     return () => {
       observer.disconnect();
+      element.removeEventListener("loadeddata", sync);
       reduced.removeEventListener("change", sync);
       document.removeEventListener("visibilitychange", sync);
       element.pause();
     };
   }, []);
+  useEffect(() => {
+    if (!panel.mobileVideo) return;
+    const screen = matchMedia("(max-width: 600px)");
+    const element = ref.current;
+    const updatePoster = () => {
+      element.poster = media(screen.matches ? panel.mobileImage : panel.image);
+    };
+    const swap = () => {
+      updatePoster();
+      element.load();
+    };
+    updatePoster();
+    screen.addEventListener("change", swap);
+    return () => screen.removeEventListener("change", swap);
+  }, [panel.mobileVideo, panel.image, panel.mobileImage]);
   const toggle = () => {
     choice.current = ref.current.paused;
     if (choice.current) ref.current.play().catch(() => {});
     else ref.current.pause();
   };
-  return <figure className={"panel " + panel.style}>
-    <video ref={ref} src={media(panel.video)} poster={media(panel.image)} aria-label={panel.alt}
+  return <figure className={"panel " + panel.style + (panel.mobileVideo ? " responsive-film" : "")}>
+    <video ref={ref} poster={media(panel.image)} aria-label={panel.alt}
       loop muted playsInline preload="metadata" onPlay={() => setPlaying(true)}
-      onPause={() => setPlaying(false)} onError={() => setFailed(true)} />
+      onPause={() => setPlaying(false)} onError={() => setFailed(true)}>
+      {panel.mobileVideo && <source media="(max-width: 600px)" src={media(panel.mobileVideo)} type="video/mp4" />}
+      <source src={media(panel.video)} type="video/mp4" />
+    </video>
     {!failed && <button className="film-control" type="button" onClick={toggle}
       aria-label={(playing ? "暂停" : "播放") + panel.alt}>{playing ? "暂停" : "播放"}</button>}
   </figure>;
 }
 
 export function Material() {
-  useEffect(() => {
-    if (document.querySelector("script[data-glass]")) return;
-    const script = document.createElement("script");
-    script.dataset.glass = "";
-    script.src = url("glass.js");
-    document.body.append(script);
-  }, []);
   return <section className="project desk-lab" id="lab" aria-labelledby="lab-title">
     <div className="glass-playground">
       <div className="glass-vector" aria-hidden="true"></div>

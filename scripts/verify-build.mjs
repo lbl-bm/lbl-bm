@@ -4,6 +4,7 @@ import path from 'node:path';
 const root = path.resolve('dist');
 const host = 'https://lbl-bm.github.io';
 const base = '/lbl-bm/';
+const projectDemos = new Set(['https://lbl-bm.github.io/social-weapp/', 'https://lbl-bm.github.io/liquid-style/']);
 function files(dir) {
   return readdirSync(dir, {withFileTypes:true}).flatMap(item => {
     const name = path.join(dir, item.name);
@@ -20,6 +21,7 @@ for (const file of pages) {
     if (!value || value.startsWith('#') || /^(?:mailto:|tel:|data:)/i.test(value)) continue;
     const target = new URL(value.replaceAll('&amp;','&'),location);
     if (target.origin !== host) continue;
+    if (attribute === 'href' && projectDemos.has(value.split('#')[0])) continue;
     assert.ok(target.pathname.startsWith(base), 'Missing Pages prefix: ' + target.href);
     let disk = path.join(root,decodeURIComponent(target.pathname.slice(base.length)));
     if (existsSync(disk) && statSync(disk).isDirectory()) disk = path.join(disk,'index.html');

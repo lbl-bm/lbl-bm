@@ -8,24 +8,24 @@ export const getStaticPaths = () => work.map((project,index) => ({
 }));
 const {project:p,index} = Astro.props;
 const films = {
-  notebook: { video:'notebook-citation.mp4', image:'notebook-workbench.png', alt:'工作台引用定位与返回', style:'case-film' },
-  social: { video:'social-notes-close.mp4', image:'social-notes-close.png', alt:'心墙动态与评论抽屉', style:'case-film mobile-film' },
+  notebook: { video:'notebook-citation.mp4', image:'notebook-answer.webp', mobileVideo:'notebook-mobile.mp4', mobileImage:'notebook-mobile.webp', alt:'点开回答中的数字引用，查看论文原句', style:'case-film' },
+  social: { video:'social-wall.mp4', image:'social-wall-home.webp', mobileVideo:'social-wall-mobile.mp4', mobileImage:'social-wall-mobile.webp', alt:'打开一条黑白壁纸动态，查看评论', style:'case-film' },
   spotify: { video:'spotify-player-fixture.mp4', image:'spotify-player-fixture.jpg', alt:'Spotifyse 播放、暂停与切歌', style:'case-film' }
 };
 const links = {
- notebook: [['查看被引用的原文','View the cited passage',url('films/notebook-source-detail.png')],['观看完整演示','Watch the full demo',url('assets/notebook/product-demo.mp4')],['阅读引用手记','Read the journal',url('posts/notebook-citations/')]],
- social: [['源代码','Source code','https://github.com/lbl-bm/social-weapp']],
- spotify: [['观看访客演示','Watch the guest demo',url('films/spotify-search-login.mp4')],['源代码','Source code','https://github.com/lbl-bm/spotifyse']],
- glass: [['阅读玻璃手记','Read the journal',url('posts/glass-at-the-edge/')]]
+ notebook: [['亲自试用工作台','Try the workbench','https://personal-notebooklm.top/demo/how-to-read'],['查看被引用的原文','View the cited passage',url('films/notebook-source-detail.png')],['观看短片','Watch the film',url('assets/notebook/product-demo.mp4')],['阅读引用手记','Read the journal',url('posts/notebook-citations/')]],
+ social: [['体验网页版','Open the web demo','https://lbl-bm.github.io/social-weapp/'],['源代码','Source code','https://github.com/lbl-bm/social-weapp']],
+ spotify: [['打开播放器','Open Spotifyse','https://spotifyse.vercel.app/'],['源代码','Source code','https://github.com/lbl-bm/spotifyse']],
+ glass: [['体验组件库','Open the library','https://lbl-bm.github.io/liquid-style/#response-versions'],['UI 检查技能','UI review skill','https://github.com/lbl-bm/liquid-style/tree/main/skills/ai-ui-review'],['阅读玻璃手记','Read the journal',url('posts/glass-at-the-edge/')]]
 };
 const prev=work[(index+work.length-1)%work.length], next=work[(index+1)%work.length];
 ---
 <Site title={p.name} section="portfolio" description={p.summary}><main class="wrap case-page" id="main">
 <article><h1>{p.name}</h1><p class="case-intro" data-en={p.english}>{p.summary}</p>
-{p.id==='glass' ? <Material client:load/> : <Film client:visible panel={films[p.id]}/>}
+{p.id==='glass' ? <a href="https://lbl-bm.github.io/liquid-style/#response-versions" aria-label="打开 Liquid Glass 组件库"><img class="case-still" src={url('films/glass-library.webp')} width="1312" height="832" alt="Liquid Glass 组件库内的回答版本切换器"/></a> : <Film client:visible panel={films[p.id]}/>}
 <p class="case-note" data-en={p.enNote}>{p.note}</p>
-{p.id==='notebook' && <img class="case-still" src={url('films/notebook-source-detail.png')} alt="被引用的论文片段" loading="lazy"/>}
-{p.id==='social' && <img class="case-still phone" src={url('films/social-detail-crop.png')} alt="心墙动态的评论和回复" loading="lazy"/>}
+{p.id==='notebook' && <img class="case-still" src={url('films/notebook-source.webp')} alt="工作台里被高亮的论文原句" loading="lazy"/>}
+{p.id==='social' && <img class="case-still" src={url('films/social-wall-comments.webp')} alt="壁纸动态《折返》下面的两条评论" loading="lazy"/>}
 {p.id==='spotify' && <img class="case-still" src={url('films/spotify-home.jpg')} alt="Spotifyse 的访客页面" loading="lazy"/>}
-<div class="case-links">{links[p.id].map(([zh,en,link])=><a href={link} data-en={en+' ↗'}>{zh} ↗</a>)}<a href={url('portfolio/')} data-en="All work →">所有作品 →</a></div></article>
+<div class="case-links">{links[p.id].map(([zh,en,link])=><a href={link} data-en={en+' ↗'}>{zh} ↗</a>)}<a href={url('portfolio/')} data-en="All work →">所有作品 →</a></div>{p.id==='glass' && <><Material/><script is:inline defer src={url('glass.js')}></script></>}</article>
 <nav class="case-neighbors" aria-label="相邻作品"><a href={url('projects/'+prev.id+'/')}>← {prev.name}</a><a href={url('projects/'+next.id+'/')}>{next.name} →</a></nav></main></Site>

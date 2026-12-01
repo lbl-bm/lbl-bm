@@ -4,10 +4,10 @@ import { work } from '../lib/work';
 import { url } from '../lib/url';
 const coverSet = (id) => [384,1200].map(width=>url('covers/'+id+'-'+width+'.webp')+' '+width+'w').join(', ');
 const editions = [
-  ['NotebookLM','完整产品演示','Full demo',url('assets/notebook/product-demo.mp4'),'films/notebook-brand.svg'],
+  ['NotebookLM','引用短片','Citation film',url('assets/notebook/product-demo.mp4'),'films/notebook-answer.webp'],
   ['Spotifyse','访问音乐站','Live music site','https://spotifyse.vercel.app','films/spotify-player-fixture.jpg'],
-  ['social-weapp','前端源代码','Frontend source','https://github.com/lbl-bm/social-weapp','films/social-notes-crop.png'],
-  ['Liquid Glass','实验手记','Field notes',url('posts/glass-at-the-edge/'),'journal/optical-dark.png']
+  ['social-weapp','打开心墙','Open Heartwall','https://lbl-bm.github.io/social-weapp/','films/social-wall-home.webp'],
+  ['Liquid Glass','浏览组件','Browse components','https://lbl-bm.github.io/liquid-style/','films/glass-library.webp']
 ];
 ---
 <Site title="Byron" section="home">
